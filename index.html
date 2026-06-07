@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Career Guidance Academy - ID Card Updated</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    margin:0;
+    padding:20px;
+}
+
+.main-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+.form-section{
+    width:500px;
+    background:#fff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.form-section h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#0a3d62;
+}
+
+.form-row{
+    display:flex;
+    align-items:center;
+    margin-bottom:10px;
+    gap:10px;
+}
+
+.form-row label{
+    min-width:120px;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.form-row input{
+    flex:1;
+    padding:8px;
+    border-radius:6px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#0a3d62;
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.btn:hover{
+    background:#07406b;
+}
+
+/* ID CARD */
+.id-card {
+    width: 320px;
+    height: 520px;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+    border: 3px solid #0a3d62;
+    text-align: center;
+    padding-bottom:60px; /* footer space */
+}
+
+.logo {
+    margin-top: 6px;
+    width: 58px;
+    height: auto;
+}
+
+.details {
+    text-align: left;
+    padding: 12px 18px 12px 18px;
+    font-size: 11px;
+}
+
+.details p {
+    margin: 3px 0;
+}
+
+.details p strong {
+    display: inline-block;
+    min-width:100px;
+}
+
+.details p span {
+    display: inline-block;
+    min-width:150px;
+    border-bottom:1px dotted #999;
+    padding:2px;
+    cursor:text;
+}
+
+.photo {
+    width: 90px;
+    height: 105px;
+    margin: 0 auto 10px auto;
+    border-radius: 5px;
+    overflow: hidden;
+    background:#ddd;
+    border:1px solid #999;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* Signature Section Updated */
+.signature-section {
+    position:absolute;
+    bottom:64px; /* 4px upar shift kiya */
+    width:100%;
+    padding:0 15px;
+    box-sizing:border-box;
+}
+
+.signature-label {
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:3px;
+    text-align:right;
+    padding-right:10px;
+}
+
+.signature img{
+    width:80px;
+    height:30px;
+    object-fit:contain;
+    float:right;
+}
+
+.contact {
+    background-color: #0a3d62;
+    color: white;
+    position: absolute;
+    bottom:0;
+    width: 100%;
+    padding: 10px;
+    font-size: 12px;
+    box-sizing:border-box;
+}
+
+/* Government Logo Bottom Left */
+.gov-logo {
+    position:absolute;
+    bottom:12px; /* footer ke thoda upar */
+    left:10px;
+    width:50px;
+    height:auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- FORM -->
+    <div class="form-section">
+        <h2>ID Card Form</h2>
+
+        <div class="form-row">
+            <label>Student Name:</label>
+            <input type="text" id="studentName" placeholder="Ankita Majhi">
+        </div>
+
+        <div class="form-row">
+            <label>Father's Name:</label>
+            <input type="text" id="fatherName" placeholder="Father Name">
+        </div>
+
+        <div class="form-row">
+            <label>DOB:</label>
+            <input type="text" id="dob" placeholder="DD/MM/YYYY">
+        </div>
+
+        <div class="form-row">
+            <label>Course:</label>
+            <input type="text" id="course" placeholder="Course Name">
+        </div>
+
+        <div class="form-row">
+            <label>Batch:</label>
+            <input type="text" id="batch" placeholder="Batch">
+        </div>
+
+        <div class="form-row">
+            <label>Student ID:</label>
+            <input type="text" id="studentId" placeholder="ID">
+        </div>
+
+        <div class="form-row">
+            <label>Roll No:</label>
+            <input type="text" id="rollNo" placeholder="Roll No">
+        </div>
+
+        <div class="form-row">
+            <label>Date of Issue:</label>
+            <input type="text" id="issueDate" placeholder="DD/MM/YYYY">
+        </div>
+
+        <div class="form-row">
+            <label>Valid Upto:</label>
+            <input type="text" id="validUpto" placeholder="DD/MM/YYYY">
+        </div>
+
+        <label>Upload Student Photo</label>
+        <input type="file" id="photoUpload" accept="image/*">
+
+        <label>Upload Signature</label>
+        <input type="file" id="signUpload" accept="image/*">
+
+        <button class="btn" onclick="downloadCard()">Download ID Card</button>
+    </div>
+
+    <!-- ID CARD -->
+    <div id="idCard" class="id-card">
+
+        <img src="logo.png" class="logo">
+
+        <div style="background-color:#0a3d62; color:white; padding:2px 0; margin-top:-4px;">
+            <h2 style="margin:0; font-size:20px;" contenteditable="true">Career Guidance Academy</h2>
+            <p style="margin:4px 0 0 0; font-size:14px; letter-spacing:2px;" contenteditable="true">IDENTITY CARD</p>
+        </div>
+
+        <br>
+
+        <div class="photo">
+            <img id="studentPhoto" src="https://via.placeholder.com/90x105">
+        </div>
+
+        <div class="details">
+            <p><strong>Student Name:</strong> <span id="sName" contenteditable="true">Ankita Majhi</span></p>
+            <p><strong>Father's Name:</strong> <span id="fName" contenteditable="true">Father Name</span></p>
+            <p><strong>Date of Birth:</strong> <span id="sDob" contenteditable="true">DD/MM/YYYY</span></p>
+            <p><strong>Course:</strong> <span id="sCourse" contenteditable="true">Course Name</span></p>
+            <p><strong>Batch:</strong> <span id="sBatch" contenteditable="true">Batch</span></p>
+            <p><strong>Student ID:</strong> <span id="sId" contenteditable="true">ID</span></p>
+            <p><strong>Roll No:</strong> <span id="sRoll" contenteditable="true">Roll No</span></p>
+            <p><strong>Date of Issue:</strong> <span id="sIssue" contenteditable="true">DD/MM/YYYY</span></p>
+            <p><strong>Valid Upto:</strong> <span id="sValid" contenteditable="true">DD/MM/YYYY</span></p>
+        </div>
+
+        <!-- Signature Section -->
+        <div class="signature-section">
+            <div class="signature-label">Authorized Signatory</div>
+            <div class="signature">
+                <img id="signatureImg" src="https://via.placeholder.com/80x30?text=Signature">
+            </div>
+        </div>
+
+        <!-- Government Logo Bottom Left -->
+        <img src="https://i.ibb.co/BHfGL9dz/government-of-india-ministry-of-micro-small-and-medium-enterprises-small-business-india-edffa97903c1.png" class="gov-logo">
+
+        <div class="contact">
+            Contact: +919733445353 | Email: cgaclasses@gmail.com | Website: www.careerguidanceacademy.in
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const fields = [
+    {input:'studentName', span:'sName'},
+    {input:'fatherName', span:'fName'},
+    {input:'dob', span:'sDob'},
+    {input:'course', span:'sCourse'},
+    {input:'batch', span:'sBatch'},
+    {input:'studentId', span:'sId'},
+    {input:'rollNo', span:'sRoll'},
+    {input:'issueDate', span:'sIssue'},
+    {input:'validUpto', span:'sValid'}
+];
+
+fields.forEach(f=>{
+    document.getElementById(f.input).addEventListener('input', function(){
+        document.getElementById(f.span).innerText = this.value;
+    });
+});
+
+document.getElementById('photoUpload').addEventListener('change', function(e){
+    const reader = new FileReader();
+    reader.onload = function(){ document.getElementById('studentPhoto').src = reader.result; }
+    reader.readAsDataURL(e.target.files[0]);
+});
+
+document.getElementById('signUpload').addEventListener('change', function(e){
+    const reader = new FileReader();
+    reader.onload = function(){ document.getElementById('signatureImg').src = reader.result; }
+    reader.readAsDataURL(e.target.files[0]);
+});
+
+function downloadCard(){
+    html2canvas(document.getElementById('idCard')).then(function(canvas){
+        const link = document.createElement('a');
+        link.download = 'student-id-card.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
